@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# App
+.brightness_app.lock
+
+# macOS
+.DS_Store
+*.swp

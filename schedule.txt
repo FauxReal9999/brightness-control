@@ -1,0 +1,9 @@
+# Brightness Schedule
+# Format: HHMM brightness_level (0-100)
+# Lines starting with # are comments
+
+0600 100
+1800 80
+2000 60
+2100 40
+2200 20
