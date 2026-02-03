@@ -50,7 +50,7 @@ def ensure_single_instance():
 def get_displays():
     """Get list of external displays."""
     try:
-        result = subprocess.run(['m1ddc', 'display', 'list'], 
+        result = subprocess.run(['/opt/homebrew/bin/m1ddc', 'display', 'list'], 
                                 capture_output=True, text=True, timeout=5)
         displays = []
         for line in result.stdout.strip().split('\n'):
@@ -68,7 +68,7 @@ def get_displays():
 def get_current_brightness(display='1'):
     """Get current display brightness (0-100)."""
     try:
-        result = subprocess.run(['m1ddc', 'get', 'luminance', '-d', display], 
+        result = subprocess.run(['/opt/homebrew/bin/m1ddc', 'get', 'luminance', '-d', display], 
                                 capture_output=True, text=True, timeout=5)
         val = int(result.stdout.strip())
         # m1ddc returns 0-100 normally, but sometimes negative on read errors
@@ -84,7 +84,7 @@ def set_brightness(level, display='1'):
     """Set display brightness (0-100)."""
     level = max(0, min(100, level))
     try:
-        subprocess.run(['m1ddc', 'set', 'luminance', str(level), '-d', display], 
+        subprocess.run(['/opt/homebrew/bin/m1ddc', 'set', 'luminance', str(level), '-d', display], 
                        check=True, timeout=5)
         return True
     except subprocess.CalledProcessError as e:

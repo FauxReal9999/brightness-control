@@ -66,7 +66,15 @@ The app checks the schedule every minute and applies the most recent entry.
 
 ## Auto-Start at Login
 
-Create a LaunchAgent:
+Run the installer (recommended):
+
+```bash
+./install_autostart.sh
+```
+
+This registers a macOS LaunchAgent that starts the app at login with no Dock icon, only the menu bar indicator.
+
+Manual LaunchAgent:
 
 ```bash
 cat > ~/Library/LaunchAgents/com.brightness.control.plist << EOF
@@ -83,6 +91,8 @@ cat > ~/Library/LaunchAgents/com.brightness.control.plist << EOF
     </array>
     <key>RunAtLoad</key>
     <true/>
+    <key>KeepAlive</key>
+    <true/>
     <key>WorkingDirectory</key>
     <string>/Users/YOUR_USERNAME/Projects/brightness-control</string>
 </dict>
@@ -90,6 +100,12 @@ cat > ~/Library/LaunchAgents/com.brightness.control.plist << EOF
 EOF
 
 launchctl load ~/Library/LaunchAgents/com.brightness.control.plist
+```
+
+To remove autostart:
+
+```bash
+./uninstall_autostart.sh
 ```
 
 ## License
